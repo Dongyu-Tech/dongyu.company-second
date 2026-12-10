@@ -371,7 +371,7 @@ I understand this action is irreversible.`,
         title: "刪除譯護 EasyCare 帳戶",
         description:
           "如何要求刪除譯護 EasyCare 的帳戶及關聯資料。譯護 EasyCare 由動域科技股份有限公司(Dongyu Tech)開發。",
-        back: { href: "/products/easycare", label: "返回譯護 EasyCare" },
+        back: { href: "/", label: "返回動域科技首頁" },
         eyebrow: "帳戶刪除",
         appLine: "譯護 EasyCare —— 由動域科技股份有限公司(Dongyu Tech)開發",
         intro:
@@ -433,7 +433,7 @@ I understand this action is irreversible.`,
         title: "Delete Your EasyCare Account",
         description:
           "How to request deletion of your EasyCare account and associated data. EasyCare is developed by DongYu Technology Co., Ltd. (Dongyu Tech).",
-        back: { href: "/products/easycare", label: "Back to EasyCare" },
+        back: { href: "/", label: "Back to Dongyu Tech" },
         eyebrow: "Account Deletion",
         appLine:
           "EasyCare — developed by DongYu Technology Co., Ltd. (Dongyu Tech)",
