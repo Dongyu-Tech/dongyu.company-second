@@ -1,73 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Button from "../components/Button.astro";
-import TeamCard from "../components/TeamCard.astro";
-
-const team = [
-  {
-    name: "葉承均",
-    role: "CEO",
-    en: "Founder",
-    dept: "中原大學 機械系・產品設計/募資",
-  },
-  {
-    name: "沈奕瑋",
-    role: "CTO",
-    en: "Co-founder",
-    dept: "中原大學 資工系・演算法/韌體/App",
-  },
-  {
-    name: "王宥媗",
-    role: "CMO",
-    en: "Marketing",
-    dept: "英屬哥倫比亞大學 商學・行銷/通路合作",
-  },
-  {
-    name: "曹亦霆",
-    role: "研發工程師",
-    en: "R&D Engineer",
-    dept: "中原大學 資工系・PCB/硬體整合",
-  },
-  {
-    name: "謝沅峰",
-    role: "硬體工程師",
-    en: "Hardware",
-    dept: "淡江大學 電機系・電路設計/電源",
-  },
-  {
-    name: "賴奕涵",
-    role: "材料工程師",
-    en: "Materials",
-    dept: "中原大學 化工系・材料與可靠度",
-  },
-  {
-    name: "張哲語",
-    role: "公共事務專員",
-    en: "Public Affairs",
-    dept: "暨南大學 公共行政・長照政策/補助對接",
-  },
-  {
-    name: "廖苡叡",
-    role: "法務專員",
-    en: "Legal",
-    dept: "銘傳大學 法律系・專利/合約/法遵",
-  },
-];
-
-const values = [
-  {
-    title: "軟硬整合",
-    desc: "不只寫程式,也做硬體與工業設計。我們相信好的智慧產品來自軟體、硬體與資料的緊密結合。",
-  },
-  {
-    title: "真正落地",
-    desc: "從概念到原型,再到場域驗證。每個產品都以「能不能被真實使用」為標準,而非停留在 demo。",
-  },
-  {
-    title: "以人為本",
-    desc: "從長者的行動自主到訓練者的數據回饋,我們關心技術如何改善真實生活中的每個動作。",
-  },
-];
 ---
 
 <Layout
@@ -95,42 +28,6 @@ const values = [
     </div>
   </section>
 
-  <!-- ── 創辦人的話 ───────────────────────────────────────── -->
-  <section class="border-b border-line bg-soft">
-    <div class="mx-auto max-w-3xl px-6 py-20 lg:py-28">
-      <p
-        class="reveal font-display text-sm font-semibold tracking-[0.2em] text-orbit uppercase"
-      >
-        Founder's note
-      </p>
-      <h2 class="reveal mt-3 text-3xl font-bold text-ink sm:text-4xl">
-        創辦人的話
-      </h2>
-      <div
-        class="reveal mt-8 space-y-5 text-base leading-relaxed text-muted lg:text-lg"
-      >
-        <p>
-          在創立動域之前,我心中一直有一個構想:應該存在一支團隊,能把一個想法從設計、硬體到軟體一路做到底,做成真正能被使用的產品,而不是停在提案或原型。動域科技就是這個構想的實現
-          — 與其說這家公司是為了某一項產品而成立,不如說,<strong
-            class="font-semibold text-ink"
-            >公司本身,就是我最想完成的作品。</strong
-          >
-        </p>
-        <p>
-          一個人的專業有限。構想要成為產品,需要機構設計、電路、韌體與演算法,也需要法規與市場的判斷。因此,動域聚集了機械、資訊、電機、化工、商學與法律等不同背景的夥伴
-          — 想法可以由一個人提出,產品必須由一支完整的團隊完成。
-        </p>
-        <p>
-          動域仍在起步的階段,我們不急著為自己下定義,只堅持一個標準:做出來的東西,必須真正被使用。「讓創新,進入生活軌道」這句話,我們會用每一項產品來兌現。
-        </p>
-      </div>
-      <div class="reveal mt-10">
-        <p class="font-display text-lg font-bold text-ink">葉承均</p>
-        <p class="mt-1 text-sm text-muted">動域科技 創辦人</p>
-      </div>
-    </div>
-  </section>
-
   <!-- ── 我們的故事 ───────────────────────────────────────── -->
   <section class="border-b border-line">
     <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
@@ -151,12 +48,16 @@ const values = [
             25 場,產品就是在這個過程裡磨出來的。
           </p>
           <p>
-            成果慢慢累積:我們取得了發明專利、入選創業補助計畫,SilverSole
-            銀足也從簡報上的概念,變成長照場域裡實際在用的裝置。
+            成果慢慢累積:SilverSole
+            銀足提出了發明專利申請,我們也通過教育部青年發展署 U-start
+            創新創業計畫兩個階段;SilverSole
+            銀足也從簡報上的概念,做出第二代實機,App 在 2026 年 11 月於 App Store
+            與 Google Play 上架。
           </p>
           <p>
-            2026 年,我們和洄瀾樂齡團隊合作的高齡科技巡迴賦能計畫,在花蓮 HSH
-            創新創業戰鬥營拿下金獎。接下來,樂齡運動課程和步態量測會陸續進到花蓮的文健站,執行的進度都會更新在這個網站上。
+            2026 年,洄瀾樂齡團隊以 SilverSole 銀足在花蓮 HSH
+            創新創業戰鬥營拿下金獎;同年 SilverSole 也拿下桃園之星 x
+            創天下競賽冠軍。最新進度都會更新在這個網站上。
           </p>
         </div>
       </div>
@@ -221,51 +122,6 @@ const values = [
     </div>
   </section>
 
-  <!-- ── 使命 / 價值 ──────────────────────────────────────── -->
-  <section class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
-    <div class="reveal mb-12 flex flex-col gap-3">
-      <p
-        class="font-display text-sm font-semibold tracking-[0.2em] text-orbit uppercase"
-      >
-        What we believe
-      </p>
-      <h2 class="text-3xl font-bold text-ink sm:text-4xl">我們相信的事</h2>
-    </div>
-    <div data-stagger class="grid gap-5 md:grid-cols-3">
-      {
-        values.map((v) => (
-          <div class="reveal rounded-2xl border border-line bg-card p-7">
-            <div class="font-display text-2xl font-bold text-orbit">●</div>
-            <h3 class="mt-4 text-xl font-bold text-ink">{v.title}</h3>
-            <p class="mt-3 text-sm leading-relaxed text-muted">{v.desc}</p>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <!-- ── 團隊 ─────────────────────────────────────────────── -->
-  <section class="border-t border-line">
-    <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
-      <div class="reveal mb-12 flex flex-col gap-3">
-        <p
-          class="font-display text-sm font-semibold tracking-[0.2em] text-orbit uppercase"
-        >
-          Our team
-        </p>
-        <h2 class="text-3xl font-bold text-ink sm:text-4xl">創辦團隊</h2>
-        <p class="max-w-xl text-muted">
-          從機械、資工、電機、化工,到商學、公共行政與法律 —
-          跨校跨領域的夥伴,組成能把產品從設計做到落地的一條龍團隊。
-        </p>
-      </div>
-
-      <div data-stagger class="grid gap-5 sm:grid-cols-2">
-        {team.map((m) => <TeamCard class="reveal" {...m} />)}
-      </div>
-    </div>
-  </section>
-
   <!-- ── CTA ──────────────────────────────────────────────── -->
   <section class="border-t border-line">
     <div class="mx-auto max-w-7xl px-6 py-20 text-center lg:px-10">
@@ -273,7 +129,7 @@ const values = [
         想了解我們在做什麼?
       </h2>
       <div class="mt-8 flex flex-wrap justify-center gap-4">
-        <Button href="/products">查看產品</Button>
+        <Button href="/products/silversole">查看產品</Button>
         <Button href="/contact" variant="outline">聯絡我們</Button>
       </div>
     </div>

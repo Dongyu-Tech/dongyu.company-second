@@ -59,6 +59,14 @@ export default defineConfig({
   // (隱私權政策 /products/heymybro/privacy 不受影響,已經可以看)
   redirects: {
     "/products/heymybro": "/404",
+    // 洄瀾樂齡 2026-09 更名銀足樂齡,舊連結導到新頁
+    "/huilan": "/active-aging",
+    // 2026-12 官網只留 SilverSole,其他產品頁下架
+    "/technology": "/services",
+    "/products": "/products/silversole",
+    "/products/quickplate": "/products/silversole",
+    "/products/bridgemate": "/products/silversole",
+    "/products/easycare": "/products/silversole",
   },
   markdown: {
     rehypePlugins: [rehypeWrapTables],
