@@ -1,4 +1,5 @@
 ---
+import { keepTitle } from "../../utils/text";
 import { getCollection, render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import Button from "../../components/Button.astro";
@@ -20,7 +21,7 @@ const heroAlt = d.imageFullAlt ?? d.imageAlt ?? d.title;
 <Layout title={d.title} description={d.summary}>
   <article>
     <!-- ── 標題區 ─────────────────────────────────────────── -->
-    <section class="border-b border-line">
+    <section>
       <div class="mx-auto max-w-3xl px-6 py-14 lg:py-20">
         <a
           href="/news"
@@ -32,7 +33,7 @@ const heroAlt = d.imageFullAlt ?? d.imageAlt ?? d.title;
           {d.dateLabel}
         </time>
         <h1 class="mt-4 text-3xl leading-snug font-bold text-ink sm:text-4xl">
-          {d.title}
+          {keepTitle(d.title)}
         </h1>
       </div>
     </section>
@@ -55,7 +56,7 @@ const heroAlt = d.imageFullAlt ?? d.imageAlt ?? d.title;
 
         {
           d.sources && d.sources.length > 0 && (
-            <div class="mt-10 rounded-2xl border border-line bg-card p-6 shadow-sm">
+            <div class="mt-10 border-t border-ink/30 pt-5">
               <h2 class="text-sm font-semibold tracking-widest text-faint uppercase">
                 相關報導
               </h2>
@@ -84,7 +85,7 @@ const heroAlt = d.imageFullAlt ?? d.imageAlt ?? d.title;
                 href={d.link}
                 target="_blank"
                 rel="noopener"
-                class="group inline-flex items-center gap-2.5 rounded-full bg-orbit px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-orbit-bright hover:shadow-lg hover:shadow-orbit/25"
+                class="group inline-flex items-center gap-2.5 rounded-lg bg-ink px-6 py-3.5 text-base font-semibold text-canvas transition-colors duration-200 hover:bg-white"
               >
                 {d.linkLabel ?? "前往計畫官網"}
               </a>

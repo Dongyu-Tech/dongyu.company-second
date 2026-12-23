@@ -1,4 +1,6 @@
 ---
+import { keepTitle, keepWords } from "../utils/text";
+
 // 消息卡:整張可點,連到 /news/<id> 內頁。列表只放文字,照片只在內頁顯示
 interface Props {
   id: string;
@@ -34,9 +36,11 @@ const {
     <h3
       class="text-lg leading-snug font-bold text-ink transition-colors group-hover:text-orbit"
     >
-      {title}
+      {keepTitle(title)}
     </h3>
-    <p class="mt-2 text-sm leading-relaxed text-muted">{summary}</p>
+    <p class="mt-2 text-base leading-relaxed text-muted">
+      {keepWords(summary)}
+    </p>
   </div>
   <span
     class="hidden shrink-0 text-sm font-medium text-orbit transition-transform group-hover:translate-x-1 sm:inline"

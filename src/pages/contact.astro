@@ -1,6 +1,5 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import OrbitMark from "../components/OrbitMark.astro";
 ---
 
 <Layout
@@ -8,99 +7,41 @@ import OrbitMark from "../components/OrbitMark.astro";
   description="與動域科技聯絡 — dongyu.company@gmail.com。軟硬整合、產品設計與技術合作洽詢。"
 >
   <section class="relative overflow-hidden">
-    <!-- 背景 Orbit -->
-    <div
-      class="pointer-events-none absolute top-1/2 -left-24 -translate-y-1/2 opacity-[0.06]"
-      aria-hidden="true"
-    >
-      <svg
-        class="animate-orbit-slow h-[30rem] w-[30rem] text-orbit"
-        viewBox="0 0 128 128"
-      >
-        <g transform="translate(64 64)">
-          <path
-            d="M 0 -56 A 56 56 0 1 1 -39.6 39.6"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="3"
-            stroke-linecap="round"></path>
-          <circle cx="-39.6" cy="39.6" r="8" fill="currentColor"></circle>
-        </g>
-      </svg>
-    </div>
-
     <div class="relative mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
-      <div class="grid gap-14 lg:grid-cols-2 lg:gap-20">
+      <div class="grid gap-14 min-[720px]:grid-cols-2 lg:gap-20">
         <!-- 左:資訊 -->
         <div>
-          <p
-            class="font-display text-sm font-semibold tracking-[0.2em] text-orbit uppercase"
-          >
-            Contact
-          </p>
           <h1
-            class="mt-4 text-4xl leading-tight font-bold text-ink sm:text-5xl"
+            class="mt-4 text-5xl leading-[1.1] font-black text-ink lg:text-7xl"
           >
-            一起把想法<br /><span class="text-orbit">送上軌道</span>
+            想試用、<br />想合作,<span class="inline-block text-orbit"
+              >寫給我們</span
+            >
           </h1>
           <p class="mt-6 max-w-md text-lg leading-relaxed text-muted">
             無論是軟硬整合專案、產品設計需求,或單純想交流,都歡迎留下訊息,我們會盡快回覆。
           </p>
 
-          <div class="reveal mt-10 space-y-5">
-            <a
-              href="mailto:contact@dongyu.company"
-              class="group flex items-center gap-4 rounded-2xl border border-line bg-card p-5 transition-colors hover:border-orbit/40"
-            >
-              <span
-                class="flex h-11 w-11 items-center justify-center rounded-full bg-soft text-orbit ring-1 ring-line"
-              >
-                <svg
-                  class="h-5 w-5"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+          <dl class="mt-12 space-y-6 border-t border-ink/30 pt-6">
+            <div>
+              <dt class="text-sm text-faint">寫信給我們</dt>
+              <dd>
+                <a
+                  href="mailto:contact@dongyu.company"
+                  class="inline-block py-1 text-xl font-bold text-ink underline decoration-orbit decoration-2 underline-offset-4 hover:text-orbit"
+                  >contact@dongyu.company</a
                 >
-                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                  <path d="m22 7-10 5L2 7"></path>
-                </svg>
-              </span>
-              <div>
-                <p class="text-xs tracking-widest text-faint uppercase">
-                  Email
-                </p>
-                <p
-                  class="font-medium text-ink transition-colors group-hover:text-orbit"
-                >
-                  contact@dongyu.company
-                </p>
-              </div>
-            </a>
-
-            <div
-              class="flex items-center gap-4 rounded-2xl border border-line bg-card p-5"
-            >
-              <span
-                class="flex h-11 w-11 items-center justify-center rounded-full bg-soft ring-1 ring-line"
-              >
-                <OrbitMark size={22} />
-              </span>
-              <div>
-                <p class="text-xs tracking-widest text-faint uppercase">
-                  Company
-                </p>
-                <p class="font-medium text-ink">動域科技股份有限公司</p>
-                <p class="text-sm text-muted">Dongyu Tech</p>
-              </div>
+              </dd>
             </div>
-          </div>
+            <div>
+              <dt class="text-sm text-faint">公司名稱</dt>
+              <dd class="text-lg font-bold text-ink">動域科技股份有限公司</dd>
+            </div>
+          </dl>
         </div>
 
         <!-- 右:表單 -->
-        <div class="reveal rounded-3xl border border-line bg-card p-7 lg:p-9">
+        <div class="rounded-3xl border border-line bg-card p-7 lg:p-9">
           <form id="contact-form" class="space-y-5">
             <div>
               <label for="name" class="mb-2 block text-sm font-medium text-ink">
@@ -150,7 +91,7 @@ import OrbitMark from "../components/OrbitMark.astro";
 
             <button
               type="submit"
-              class="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-orbit px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-orbit-bright hover:shadow-lg hover:shadow-orbit/25"
+              class="group inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-ink px-7 py-3.5 text-sm font-semibold text-canvas transition-all duration-300 hover:bg-white hover:shadow-lg hover:shadow-orbit/25"
             >
               送出訊息
               <svg
@@ -176,18 +117,15 @@ import OrbitMark from "../components/OrbitMark.astro";
   </section>
 
   <!-- ── 常見問題 ─────────────────────────────────────────── -->
-  <section class="border-t border-line">
+  <section>
     <div class="mx-auto max-w-3xl px-6 py-20 lg:py-24">
-      <div class="reveal mb-10 flex flex-col gap-3">
-        <p
-          class="font-display text-sm font-semibold tracking-[0.2em] text-orbit uppercase"
-        >
-          FAQ
-        </p>
-        <h2 class="text-3xl font-bold text-ink sm:text-4xl">常見問題</h2>
+      <div class="mb-10 flex flex-col gap-3">
+        <h2 class="text-4xl leading-tight font-black text-ink lg:text-5xl">
+          常見問題
+        </h2>
       </div>
 
-      <div data-stagger class="space-y-4">
+      <div class="space-y-4">
         {
           [
             {
@@ -204,17 +142,17 @@ import OrbitMark from "../components/OrbitMark.astro";
             },
             {
               q: "你們接學校、公部門或機構的合作嗎?",
-              a: "接。學術研究、場域試辦、銀足樂齡據點課與 ESG 相關合作都歡迎來談。",
+              a: "接。學術研究、場域試辦、樂伴據點課與 ESG 相關合作都歡迎來談。",
             },
           ].map((f) => (
-            <details class="reveal group rounded-2xl border border-line bg-card p-6 shadow-sm transition duration-300 open:border-orbit/40">
+            <details class="group border-t border-ink/30 pt-5 transition duration-300 open:border-orbit/40">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-ink [&::-webkit-details-marker]:hidden">
                 {f.q}
                 <span class="shrink-0 text-orbit transition-transform duration-300 group-open:rotate-45">
                   +
                 </span>
               </summary>
-              <p class="mt-4 text-sm leading-relaxed text-muted">{f.a}</p>
+              <p class="mt-4 text-base leading-relaxed text-muted">{f.a}</p>
             </details>
           ))
         }

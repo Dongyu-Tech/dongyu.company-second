@@ -1,6 +1,6 @@
 # SilverSole App Privacy Policy
 
-**Last updated: October 27, 2026**\
+**Last updated: December 23, 2026**\
 **Effective date: October 27, 2026**
 
 > This is the English translation of the SilverSole privacy policy. In the event of any discrepancy, the [Traditional Chinese version](/products/silversole/privacy) shall prevail.
@@ -225,7 +225,7 @@ You may also at any time:
 - Change your preferences and bound devices inside the App.
 - Change or clear your nickname and profile photo, choose whether you appear in organization lists, and block or unblock other users inside the App.
 - Revoke any permission in your system settings.
-- **Delete your account:** you can do this at any time in the App — open the **Person** page and tap **Delete account**. Once you confirm, your account, friend profile, profile photo, and friendships are deleted immediately and your insole is unbound. This cannot be undone. If you cannot use the App, you may instead email the privacy contact in Section 2; we will complete the request within 30 days of verifying your identity.
+- **Delete your account:** you can do this at any time in the App — go to **Me** → **Settings**, scroll to the bottom, and tap **Delete account**. Once you confirm, your account, friend profile, profile photo, and friendships are deleted immediately and your insole is unbound. This cannot be undone. If you cannot use the App, you may instead email the privacy contact in Section 2; we will complete the request within 30 days of verifying your identity.
 
 We will respond within **15 days** of receiving your request (extendable once by a further 15 days, with reasons given). We may need to verify your identity before acting, to prevent unauthorized access to your data.
 

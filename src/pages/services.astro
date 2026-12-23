@@ -30,7 +30,7 @@ const steps = [
   {
     n: "01",
     t: "聊需求與範圍",
-    d: "先弄清楚要驗證什麼,把第一版收斂到最小、最需要的功能。",
+    d: "確認要驗證什麼、給誰用,列出第一版要做的功能。",
   },
   {
     n: "02",
@@ -39,8 +39,8 @@ const steps = [
   },
   {
     n: "03",
-    t: "一起測、一起改",
-    d: "拿給真的使用者試,依回饋修正,不在沒人用的功能上花時間。",
+    t: "測試與修改",
+    d: "拿給使用者試用,依回饋修正。",
   },
   {
     n: "04",
@@ -55,20 +55,14 @@ const steps = [
   description="動域科技接小型專案的 MVP 開發:App、網站與後台、軟硬整合原型、3D 建模與列印打樣。"
 >
   <!-- ── 標題 ─────────────────────────────────────────────── -->
-  <section class="border-b border-line">
+  <section>
     <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
-      <p
-        class="font-display text-sm font-semibold tracking-[0.2em] text-orbit uppercase"
-      >
-        Build with us
-      </p>
-      <h1 class="mt-4 text-4xl leading-tight font-bold text-ink sm:text-5xl">
-        有點子,<span class="text-orbit">先做出來看看</span>
+      <h1 class="mt-4 text-5xl leading-[1.1] font-black text-ink lg:text-7xl">
+        合作開發
       </h1>
       <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-        SilverSole 銀足從感測鞋墊、App
-        到網站,都是我們自己從零做起來的。小型專案的
-        MVP,我們也能一起做:先做出能用的第一版,再拿去驗證。
+        我們接小型專案,幫你做出可以試用的第一版(MVP)。SilverSole
+        銀足的感測鞋墊、App 和網站都是我們自己做的。
       </p>
       <div class="mt-9">
         <Button href="/contact">聊聊你的專案</Button>
@@ -78,23 +72,17 @@ const steps = [
 
   <!-- ── 能做什麼 ─────────────────────────────────────────── -->
   <section class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
-    <div class="reveal mb-12 flex flex-col gap-3">
-      <p
-        class="font-display text-sm font-semibold tracking-[0.2em] text-orbit uppercase"
-      >
-        What we build
-      </p>
-      <h2 class="text-3xl font-bold text-ink sm:text-4xl">我們能做什麼</h2>
+    <div class="mb-12 flex flex-col gap-3">
+      <h2 class="text-4xl leading-tight font-black text-ink lg:text-5xl">
+        我們能做什麼
+      </h2>
     </div>
-    <div data-stagger class="grid gap-5 sm:grid-cols-2">
+    <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2">
       {
         abilities.map((a) => (
-          <div class="reveal rounded-2xl border border-line bg-card p-7 shadow-sm">
-            <p class="font-display text-xs font-medium tracking-[0.2em] text-faint uppercase">
-              {a.en}
-            </p>
+          <div class="border-t border-ink/30 pt-5">
             <h3 class="mt-1 text-xl font-bold text-ink">{a.title}</h3>
-            <p class="mt-3 text-sm leading-relaxed text-muted">{a.desc}</p>
+            <p class="mt-3 text-base leading-relaxed text-muted">{a.desc}</p>
           </div>
         ))
       }
@@ -102,25 +90,22 @@ const steps = [
   </section>
 
   <!-- ── 合作流程 ─────────────────────────────────────────── -->
-  <section class="border-t border-line">
+  <section>
     <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
-      <div class="reveal mb-12 flex flex-col gap-3">
-        <p
-          class="font-display text-sm font-semibold tracking-[0.2em] text-orbit uppercase"
-        >
-          How we work
-        </p>
-        <h2 class="text-3xl font-bold text-ink sm:text-4xl">合作流程</h2>
+      <div class="mb-12 flex flex-col gap-3">
+        <h2 class="text-4xl leading-tight font-black text-ink lg:text-5xl">
+          合作流程
+        </h2>
       </div>
-      <div data-stagger class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
         {
           steps.map((s) => (
-            <div class="reveal rounded-2xl border border-line bg-card p-7 shadow-sm">
+            <div class="border-t border-ink/30 pt-5">
               <span class="font-display text-3xl font-bold text-orbit/30">
                 {s.n}
               </span>
               <h3 class="mt-3 text-lg font-bold text-ink">{s.t}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-muted">{s.d}</p>
+              <p class="mt-2 text-base leading-relaxed text-muted">{s.d}</p>
             </div>
           ))
         }
@@ -129,15 +114,15 @@ const steps = [
   </section>
 
   <!-- ── CTA ──────────────────────────────────────────────── -->
-  <section class="border-t border-line">
-    <div class="mx-auto max-w-7xl px-6 py-20 text-center lg:px-10">
-      <h2 class="text-3xl font-bold text-ink sm:text-4xl">
-        想把點子做成第一版?
+  <section class="bg-night">
+    <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10">
+      <h2 class="text-4xl leading-tight font-black text-paper lg:text-5xl">
+        有專案想做?
       </h2>
-      <p class="mx-auto mt-4 max-w-xl text-muted">
-        告訴我們你想驗證什麼、預計給誰用,我們先幫你看範圍怎麼收。
+      <p class="mt-4 max-w-xl text-lg text-paper-muted">
+        來信告訴我們你想做什麼、預計給誰用,我們先跟你討論範圍。
       </p>
-      <div class="mt-8 flex flex-wrap justify-center gap-4">
+      <div class="mt-8 flex flex-wrap gap-4">
         <Button href="/contact">與我們聯絡</Button>
       </div>
     </div>

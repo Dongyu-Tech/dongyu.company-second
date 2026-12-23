@@ -5,59 +5,59 @@ import Button from "../components/Button.astro";
 
 <Layout
   title="關於我們"
-  description="動域科技 — 跨校跨領域團隊,從機械、資工、電機到商學與法律,致力於把創新構想轉化為可落地的智慧產品。"
+  description="動域科技 — 跨校跨領域團隊,從機械、資工、電機到商學與法律,做每天用得上的健康用品。"
 >
   <!-- ── 標題區 ───────────────────────────────────────────── -->
-  <section class="relative overflow-hidden border-b border-line">
+  <section class="relative overflow-hidden">
     <div class="relative mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
-      <p
-        class="font-display text-sm font-semibold tracking-[0.2em] text-orbit uppercase"
-      >
-        About us
-      </p>
       <h1
-        class="mt-4 max-w-3xl text-4xl leading-tight font-bold text-ink sm:text-5xl"
+        class="mt-4 max-w-3xl text-5xl leading-[1.1] font-black text-ink lg:text-7xl"
       >
-        打造下一代<br /><span class="text-orbit">智慧產品體驗</span>
+        從校園開始,<br />做<span class="text-orbit">健康用品</span>
       </h1>
       <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
         動域科技股份有限公司(Dongyu Tech)是一支跨校跨領域團隊,
         成員橫跨機械、資訊工程、電機、化工、商學、公共行政與法律。
-        我們以軟硬整合與 AI 為核心,專注於把好點子打造成能被真實使用的智慧產品。
+        我們以軟硬整合與 AI 為核心,專注做每天用得上的健康用品。
       </p>
     </div>
   </section>
 
+  <img
+    src="/hero/hero-expo-1600.webp"
+    srcset="/hero/hero-expo-800.webp 800w, /hero/hero-expo-1200.webp 1200w, /hero/hero-expo-1600.webp 1600w"
+    sizes="100vw"
+    alt="動域科技團隊於 2026 未來商務展中原大學主題館與各新創團隊合影"
+    width="1600"
+    height="900"
+    class="max-h-[70svh] w-full object-cover"
+  />
+
   <!-- ── 我們的故事 ───────────────────────────────────────── -->
-  <section class="border-b border-line">
+  <section>
     <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
-      <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
-        <div class="reveal">
-          <p
-            class="font-display text-sm font-semibold tracking-[0.2em] text-orbit uppercase"
+      <div class="grid gap-10 min-[720px]:grid-cols-2 lg:gap-16">
+        <div>
+          <h2
+            class="mt-3 text-4xl leading-tight font-black text-ink lg:text-5xl"
           >
-            Our story
-          </p>
-          <h2 class="mt-3 text-3xl leading-snug font-bold text-ink sm:text-4xl">
-            從校園工作室,<br />做到真實場域
+            從校園工作室,<br />做到 App 上架
           </h2>
         </div>
-        <div class="reveal space-y-5 text-base leading-relaxed text-muted">
+        <div class="space-y-5 text-base leading-relaxed text-muted">
           <p>
-            動域科技是從中原大學的學生團隊開始的。那時沒有辦公室,也沒有商業計畫書,就是做出原型、報名比賽、被評審問倒、回來改,再報下一場。這個循環我們跑了超過
-            25 場,產品就是在這個過程裡磨出來的。
+            動域科技是從中原大學的學生團隊開始的。當時沒有辦公室,也沒有商業計畫書。我們做出原型就去報名比賽,再依評審的意見修改,前後參加了超過
+            25 場。
           </p>
           <p>
-            成果慢慢累積:SilverSole
-            銀足提出了發明專利申請,我們也通過教育部青年發展署 U-start
-            創新創業計畫兩個階段;SilverSole
-            銀足也從簡報上的概念,做出第二代實機,App 在 2026 年 11 月於 App Store
-            與 Google Play 上架。
+            SilverSole 銀足已提出發明專利申請,並通過教育部青年發展署 U-start
+            創新創業計畫兩個階段。第二代實機已完成,App 在 2026 年 11 月於 App
+            Store 與 Google Play 上架。
           </p>
           <p>
             2026 年,洄瀾樂齡團隊以 SilverSole 銀足在花蓮 HSH
             創新創業戰鬥營拿下金獎;同年 SilverSole 也拿下桃園之星 x
-            創天下競賽冠軍。最新進度都會更新在這個網站上。
+            創天下競賽冠軍。
           </p>
         </div>
       </div>
@@ -65,30 +65,21 @@ import Button from "../components/Button.astro";
   </section>
 
   <!-- ── 名字與標誌 ───────────────────────────────────────── -->
-  <section class="border-b border-line">
+  <section>
     <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
-      <div class="reveal mb-12 flex flex-col gap-3">
-        <p
-          class="font-display text-sm font-semibold tracking-[0.2em] text-orbit uppercase"
-        >
-          Name &amp; mark
-        </p>
-        <h2 class="text-3xl font-bold text-ink sm:text-4xl">名字與標誌</h2>
+      <div class="mb-12 flex flex-col gap-3">
+        <h2 class="text-4xl leading-tight font-black text-ink lg:text-5xl">
+          名字與標誌
+        </h2>
       </div>
-      <div data-stagger class="grid gap-5 md:grid-cols-2">
-        <div
-          class="reveal rounded-2xl border border-line bg-card p-8 shadow-sm"
-        >
-          <h3 class="text-xl font-bold text-ink">「動域」— 動作的領域</h3>
-          <p class="mt-3 text-sm leading-relaxed text-muted lg:text-base">
-            我們相信「動」是人最誠實的語言 — 步態、發力、平衡,
-            身體的狀態都藏在每一個動作裡。動域科技做的事,
-            就是用感測與演算法把這個領域打開,讓看不見的動作變成看得懂的資訊。
+      <div class="grid gap-5 md:grid-cols-2">
+        <div class="rounded-2xl border border-line bg-card p-8 shadow-sm">
+          <h3 class="text-xl font-bold text-ink">動域</h3>
+          <p class="mt-3 text-base leading-relaxed text-muted lg:text-base">
+            「動域」的意思是動作的領域。我們用感測與演算法量測步態、發力和平衡,整理成一般人看得懂的資訊。
           </p>
         </div>
-        <div
-          class="reveal rounded-2xl border border-line bg-card p-8 shadow-sm"
-        >
+        <div class="rounded-2xl border border-line bg-card p-8 shadow-sm">
           <div class="flex items-center gap-4">
             <svg
               viewBox="0 0 128 128"
@@ -101,20 +92,18 @@ import Button from "../components/Button.astro";
                 <path
                   d="M 0 -56 A 56 56 0 1 1 -39.6 39.6"
                   fill="none"
-                  stroke="#1A191D"
+                  stroke="#F1F4F7"
                   stroke-width="10"
                   stroke-linecap="round"></path>
-                <circle cx="-39.6" cy="39.6" r="11" fill="#D9472B"></circle>
-                <circle cx="0" cy="0" r="4" fill="#1A191D"></circle>
+                <circle cx="-39.6" cy="39.6" r="11" fill="#F1F4F7"></circle>
+                <circle cx="0" cy="0" r="4" fill="#F1F4F7"></circle>
               </g>
             </svg>
-            <h3 class="text-xl font-bold text-ink">Orbit — 進入生活軌道</h3>
+            <h3 class="text-xl font-bold text-ink">標誌 Orbit</h3>
           </div>
-          <p class="mt-3 text-sm leading-relaxed text-muted lg:text-base">
-            標誌是一顆沿著軌道繞行的行星。好的創新不該像流星劃過 —
-            驚豔一下就消失;它該進入生活的軌道,天天被使用、安靜地運轉。
-            這也是我們的一句話:<strong class="font-semibold text-ink"
-              >讓創新,進入生活軌道。</strong
+          <p class="mt-3 text-base leading-relaxed text-muted lg:text-base">
+            標誌是一顆沿著軌道繞行的行星,意思是產品要能每天被使用。我們的標語是:<strong
+              class="font-semibold text-ink">讓創新,進入生活軌道。</strong
             >
           </p>
         </div>
@@ -123,14 +112,14 @@ import Button from "../components/Button.astro";
   </section>
 
   <!-- ── CTA ──────────────────────────────────────────────── -->
-  <section class="border-t border-line">
-    <div class="mx-auto max-w-7xl px-6 py-20 text-center lg:px-10">
-      <h2 class="text-3xl font-bold text-ink sm:text-4xl">
+  <section class="bg-night">
+    <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10">
+      <h2 class="text-4xl leading-tight font-black text-paper lg:text-5xl">
         想了解我們在做什麼?
       </h2>
-      <div class="mt-8 flex flex-wrap justify-center gap-4">
+      <div class="mt-8 flex flex-wrap gap-4">
         <Button href="/products/silversole">查看產品</Button>
-        <Button href="/contact" variant="outline">聯絡我們</Button>
+        <Button href="/contact" variant="ghost-light">聯絡我們</Button>
       </div>
     </div>
   </section>

@@ -49,6 +49,17 @@ function rehypeWrapTables() {
   return walk;
 }
 
+/** 內文的「U-start」不要從連字號斷行(同 src/utils/text.ts) */
+function rehypeKeepWords() {
+  /** @param {any} node */
+  const walk = (node) => {
+    if (node.type === "text")
+      node.value = node.value.replaceAll("U-start", "U-\u2060start");
+    node.children?.forEach(walk);
+  };
+  return walk;
+}
+
 // https://astro.build/config
 export default defineConfig({
   site: "https://dongyu.company",
@@ -59,7 +70,7 @@ export default defineConfig({
   // (隱私權政策 /products/heymybro/privacy 不受影響,已經可以看)
   redirects: {
     "/products/heymybro": "/404",
-    // 洄瀾樂齡 2026-09 更名銀足樂齡,舊連結導到新頁
+    // 洄瀾樂齡 2026-09 更名銀足樂齡、2026-12 改名樂伴,舊連結導到新頁
     "/huilan": "/active-aging",
     // 2026-12 官網只留 SilverSole,其他產品頁下架
     "/technology": "/services",
@@ -69,7 +80,7 @@ export default defineConfig({
     "/products/easycare": "/products/silversole",
   },
   markdown: {
-    rehypePlugins: [rehypeWrapTables],
+    rehypePlugins: [rehypeWrapTables, rehypeKeepWords],
   },
   build: {
     // 頁面 CSS 很小,直接內聯省一個阻塞請求
