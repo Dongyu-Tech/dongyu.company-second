@@ -6,7 +6,7 @@ const links = [
   { href: "/", label: "首頁" },
   { href: "/news", label: "最新動態" },
   { href: "/products/silversole", label: "產品" },
-  { href: "/active-aging", label: "銀足樂齡" },
+  { href: "/active-aging", label: "樂伴" },
   { href: "/services", label: "合作開發" },
   { href: "/about", label: "關於動域" },
 ];
@@ -14,9 +14,7 @@ const isActive = (href: string) =>
   href === "/" ? path === "/" : path.startsWith(href);
 ---
 
-<header
-  class="sticky top-0 z-50 border-b border-line/80 bg-card/85 backdrop-blur-md"
->
+<header class="sticky top-0 z-50 bg-canvas/80 backdrop-blur-md">
   <nav
     class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10"
   >
@@ -57,7 +55,7 @@ const isActive = (href: string) =>
       <li>
         <a
           href="/contact"
-          class="rounded-full bg-orbit px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-orbit-bright"
+          class="rounded-lg bg-ink px-5 py-2.5 text-sm font-semibold text-canvas transition-colors hover:bg-white"
         >
           聯絡我們
         </a>
@@ -99,6 +97,14 @@ const isActive = (href: string) =>
           </li>
         ))
       }
+      <li class="mt-3 mb-2">
+        <a
+          href="/contact"
+          class="block rounded-lg bg-ink py-3 text-center text-base font-semibold text-canvas"
+        >
+          聯絡我們
+        </a>
+      </li>
     </ul>
   </div>
 </header>

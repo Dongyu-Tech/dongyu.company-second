@@ -6,7 +6,7 @@ category: 里程碑
 summary: 銀足 App 11 月 1 日在 Google Play、11 月 8 日在 App Store 上架,雙平台都能下載。
 link: https://apps.apple.com/tw/app/id6826730775
 linkLabel: 前往 App Store
-image: /news/2026-silversole-app-launch.webp
+image: /news/2026-silversole-app-screens.webp
 imageAlt: 銀足 App 實機畫面:今天頁與步態報告頁
 ---
 

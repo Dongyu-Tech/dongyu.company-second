@@ -1,39 +1,40 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Button from "../../components/Button.astro";
+import InsoleViewer from "../../components/InsoleViewer.astro";
 
 // 核心能力:全部用能力語言,不寫元件料號(商業機密)、不碰醫療用語
 const abilities = [
   {
     t: "每天記錄走路",
-    d: "左右腳各一顆主控模組,記錄足壓分佈、步態節奏與連續行走時間。長輩照常走路就好,不用做任何操作。",
+    d: "左右腳各一顆主控模組,記錄足壓分佈、步態節奏與連續行走時間。長輩不用做任何操作。",
   },
   {
-    t: "走路變了,用白話提醒家人",
+    t: "走路有變化會提醒家人",
     d: "App 先記住長輩平常怎麼走。走路跟平常不一樣、而且持續一段時間,才用白話提醒家人,例如「這三週走路的節奏比平常不穩」。一點小變化不會通知。",
   },
   {
-    t: "室外鞋墊・室內拖鞋",
+    t: "室外鞋墊和室內拖鞋",
     d: "外出放進自己的鞋子,室內穿我們特製的拖鞋。22–28 cm 多尺寸、前段可修剪,抗菌布套可拆洗。",
   },
   {
     t: "不用開關機",
-    d: "踩下去就開始記錄、脫下來就休眠,長輩不用記得開關機。磁吸充電,設計續航 7–14 天。",
+    d: "穿上鞋會自動開始記錄,脫下後自動休眠。磁吸充電,設計續航 7–14 天。",
   },
 ];
 
 const scenes = [
   {
     t: "居家長者與家庭",
-    d: "子女不住在一起,也能從 App 看到爸媽走路的變化,走路變了會收到提醒。",
+    d: "子女沒有跟爸媽住在一起,也能從 App 看到他們走路的狀況,有變化會收到提醒。",
   },
   {
     t: "日照與長照機構",
-    d: "機構大約三個月才評估一次,每天的紀錄補上中間這段,變化提早被看見。",
+    d: "機構大約三個月評估一次,兩次評估之間可以看每天的紀錄。",
   },
   {
-    t: "銀足樂齡據點課",
-    d: "跟著「踩點臺灣」的介紹動畫走過臺灣各地,樂齡運動指導員到社區據點帶課。",
+    t: "樂伴據點課",
+    d: "聽臺灣各地的故事、跟著動一動,志工自己帶或由我們派人帶。",
   },
 ];
 ---
@@ -43,29 +44,26 @@ const scenes = [
   description="SilverSole 銀足足壓步態健康模組:放進鞋裡,每天記錄長輩走路的狀況。走路跟平常不一樣、而且持續一段時間,App 會提醒家人。App 已在 App Store 與 Google Play 上架。"
 >
   <!-- ── Hero ─────────────────────────────────────────────── -->
-  <section class="border-b border-line">
+  <section>
     <div class="mx-auto max-w-7xl px-6 py-14 lg:px-10 lg:py-20">
       <a
         href="/"
         class="group inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-orbit"
       >
-        返回產品列表
+        返回首頁
       </a>
 
-      <div class="mt-10 grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        <div class="reveal">
-          <p
-            class="font-display text-sm font-semibold tracking-[0.2em] text-orbit uppercase"
-          >
-            Foot Pressure & Gait
-          </p>
+      <div
+        class="mt-10 grid items-center gap-12 min-[720px]:grid-cols-2 lg:gap-16"
+      >
+        <div>
           <h1
-            class="mt-4 text-4xl leading-tight font-bold text-ink sm:text-5xl"
+            class="mt-4 text-5xl leading-[1.1] font-black text-ink lg:text-7xl"
           >
             SilverSole 銀足
           </h1>
           <p class="mt-3 text-xl font-medium text-orbit">
-            延青春 — 延長行動自主歲月
+            延青春,延長行動自主歲月
           </p>
           <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
             SilverSole
@@ -74,47 +72,34 @@ const scenes = [
           </p>
           <div class="mt-8 flex flex-wrap gap-4">
             <Button href="/contact">合作與試用洽詢</Button>
-            <Button href="/active-aging" variant="outline">看銀足樂齡</Button>
+            <Button href="/active-aging" variant="outline">看樂伴</Button>
           </div>
         </div>
-        <div class="reveal">
-          <img
-            src="/products/silversole-product.webp"
-            alt="SilverSole 銀足足壓步態健康模組產品圖:包裝、頂視、側視與後視"
-            width="1254"
-            height="1254"
-            fetchpriority="high"
-            class="w-full rounded-2xl border border-line shadow-sm"
-          />
+        <div>
+          <InsoleViewer eager class="aspect-square" />
         </div>
       </div>
     </div>
   </section>
 
   <!-- ── 為什麼做銀足 ─────────────────────────────────────── -->
-  <section class="border-b border-line">
+  <section>
     <div class="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
-      <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
-        <div class="reveal">
-          <p
-            class="font-display text-sm font-semibold tracking-[0.2em] text-orbit uppercase"
+      <div class="grid gap-10 min-[720px]:grid-cols-2 lg:gap-16">
+        <div>
+          <h2
+            class="mt-3 text-4xl leading-tight font-black text-ink lg:text-5xl"
           >
-            Why SilverSole
-          </p>
-          <h2 class="mt-3 text-3xl font-bold text-ink sm:text-4xl">
-            走路是慢慢變差的,<br />本人和家人都不容易發現
+            為什麼做銀足
           </h2>
         </div>
-        <div class="reveal space-y-4 text-base leading-relaxed text-muted">
+        <div class="space-y-4 text-base leading-relaxed text-muted">
           <p>
-            步態的變化是漸進的:節奏變亂、雙腳一起著地的時間變長、一次能連續走的時間變短
-            — 這些訊號平常看不見,機構大約三個月才評估一次,中間的變化很容易漏掉。
+            長輩走路是慢慢變差的,例如節奏變亂、雙腳一起著地的時間變長、一次能走的時間變短。這些變化本人和家人都不容易發現,機構也大約三個月才評估一次。
           </p>
           <p>
-            SilverSole 的想法很簡單:<strong class="font-semibold text-ink"
-              >讓每天的走路變成每天的健檢</strong
-            >。
-            不需要改變任何習慣,數據在日常生活中自然累積,變化提早被看見,家人與照護者就有時間提早應對。
+            所以我們把量測做進鞋墊裡,長輩平常走路就會留下紀錄,家人和照護者可以從
+            App 查看。
           </p>
         </div>
       </div>
@@ -122,23 +107,19 @@ const scenes = [
   </section>
 
   <!-- ── 核心能力 ─────────────────────────────────────────── -->
-  <section class="border-b border-line">
+  <section>
     <div class="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
-      <div class="reveal mb-12 flex flex-col gap-3">
-        <p
-          class="font-display text-sm font-semibold tracking-[0.2em] text-orbit uppercase"
-        >
-          Capabilities
-        </p>
-        <h2 class="text-3xl font-bold text-ink sm:text-4xl">四個核心能力</h2>
+      <div class="mb-12 flex flex-col gap-3">
+        <h2 class="text-4xl leading-tight font-black text-ink lg:text-5xl">
+          主要功能
+        </h2>
       </div>
-      <div data-stagger class="grid gap-5 sm:grid-cols-2">
+      <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2">
         {
           abilities.map((a) => (
-            <div class="reveal rounded-2xl border border-line bg-card p-7 shadow-sm">
-              <span class="mt-1 block h-2.5 w-2.5 rounded-full bg-orbit" />
-              <h3 class="mt-4 text-lg font-bold text-ink">{a.t}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-muted">{a.d}</p>
+            <div class="border-t border-ink/30 pt-5">
+              <h3 class="text-xl font-bold text-ink">{a.t}</h3>
+              <p class="mt-2 text-base leading-relaxed text-muted">{a.d}</p>
             </div>
           ))
         }
@@ -147,27 +128,23 @@ const scenes = [
   </section>
 
   <!-- ── App ──────────────────────────────────────────────── -->
-  <section class="border-b border-line">
+  <section>
     <div class="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
-      <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        <div class="reveal">
-          <p
-            class="font-display text-sm font-semibold tracking-[0.2em] text-orbit uppercase"
+      <div class="grid items-center gap-12 min-[720px]:grid-cols-2 lg:gap-16">
+        <div>
+          <h2
+            class="mt-3 text-4xl leading-tight font-black text-ink lg:text-5xl"
           >
-            App
-          </p>
-          <h2 class="mt-3 text-3xl font-bold text-ink sm:text-4xl">
-            家人看得懂的 App
+            銀足 App
           </h2>
           <div class="mt-6 space-y-4 text-base leading-relaxed text-muted">
             <p>
-              銀足 App
-              每天整理足壓與步態紀錄,畫成週、月趨勢,多位家屬可以一起查看。
+              App
+              每天整理足壓與步態紀錄,畫成每週和每月的趨勢圖,多位家屬可以一起查看。
             </p>
             <p>
-              結果由生成式 AI
-              寫成白話,例如「這三週走路的節奏比平常不穩,這週可以陪長輩散步」,
-              家人不用看懂圖表,也不用整天盯著看。
+              生成式 AI
+              每週會把結果寫成三句白話給家人,例如「這三週走路的節奏比平常不穩,這週可以陪長輩散步」。
             </p>
           </div>
           <div class="mt-8">
@@ -205,15 +182,15 @@ const scenes = [
             </div>
           </div>
         </div>
-        <div data-stagger class="grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-2 gap-4">
           {
             [
               {
-                src: "/products/silversole-app-today.webp",
+                src: "/products/silversole-today-screen.webp",
                 alt: "銀足 App 今天頁:一分鐘足壓健檢、鞋墊綁定與今日運動",
               },
               {
-                src: "/products/silversole-app-report.webp",
+                src: "/products/silversole-report-screen.webp",
                 alt: "銀足 App 報告頁:近 7 天平均步速與每日步速趨勢(範例資料)",
               },
             ].map((i) => (
@@ -221,10 +198,10 @@ const scenes = [
                 src={i.src}
                 alt={i.alt}
                 width="640"
-                height="1387"
+                height="1260"
                 loading="lazy"
                 decoding="async"
-                class="reveal w-full rounded-2xl border border-line shadow-sm"
+                class="w-full rounded-2xl border border-line shadow-sm"
               />
             ))
           }
@@ -234,22 +211,19 @@ const scenes = [
   </section>
 
   <!-- ── 適用場景 ─────────────────────────────────────────── -->
-  <section class="border-b border-line">
+  <section>
     <div class="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
-      <div class="reveal mb-12 flex flex-col gap-3">
-        <p
-          class="font-display text-sm font-semibold tracking-[0.2em] text-orbit uppercase"
-        >
-          Use cases
-        </p>
-        <h2 class="text-3xl font-bold text-ink sm:text-4xl">適用場景</h2>
+      <div class="mb-12 flex flex-col gap-3">
+        <h2 class="text-4xl leading-tight font-black text-ink lg:text-5xl">
+          適用場景
+        </h2>
       </div>
-      <div data-stagger class="grid gap-5 md:grid-cols-3">
+      <div class="grid gap-5 md:grid-cols-3">
         {
           scenes.map((s) => (
-            <div class="reveal rounded-2xl border border-line bg-card p-7 shadow-sm">
+            <div class="border-t border-ink/30 pt-5">
               <h3 class="text-lg font-bold text-ink">{s.t}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-muted">{s.d}</p>
+              <p class="mt-2 text-base leading-relaxed text-muted">{s.d}</p>
             </div>
           ))
         }
@@ -258,43 +232,29 @@ const scenes = [
   </section>
 
   <!-- ── 專利與現況 ───────────────────────────────────────── -->
-  <section class="border-b border-line">
+  <section>
     <div class="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
-      <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
-        <div
-          class="reveal rounded-2xl border border-line bg-card p-8 shadow-sm"
-        >
-          <p
-            class="font-display text-xs font-semibold tracking-[0.2em] text-orbit uppercase"
-          >
-            Patent
-          </p>
+      <div class="grid gap-10 min-[720px]:grid-cols-2 lg:gap-16">
+        <div class="rounded-2xl border border-line bg-card p-8 shadow-sm">
           <h3 class="mt-3 text-xl font-bold text-ink">發明專利申請中</h3>
-          <p class="mt-3 text-sm leading-relaxed text-muted">
+          <p class="mt-3 text-base leading-relaxed text-muted">
             「智慧鞋墊系統、控制方法及控制單元」已於 2026 年 6
             月提出中華民國發明專利申請(案號
             115122366),技術細節於專利公開前不另揭露。
           </p>
         </div>
-        <div
-          class="reveal rounded-2xl border border-line bg-card p-8 shadow-sm"
-        >
-          <p
-            class="font-display text-xs font-semibold tracking-[0.2em] text-orbit uppercase"
-          >
-            Status
-          </p>
+        <div class="rounded-2xl border border-line bg-card p-8 shadow-sm">
           <h3 class="mt-3 text-xl font-bold text-ink">
             第二代實機完成,準備場域實測
           </h3>
-          <p class="mt-3 text-sm leading-relaxed text-muted">
+          <p class="mt-3 text-base leading-relaxed text-muted">
             第二代實機已完成,App 已在 App Store 與 Google Play
             上架。下一步是在長照機構做連續 14 天的場域實測、送 NCC
             審驗;審驗合格前只做場域試用,尚未公開販售,合作與試用歡迎洽詢。
           </p>
         </div>
       </div>
-      <p class="reveal mt-10 text-xs leading-relaxed text-faint">
+      <p class="mt-10 text-xs leading-relaxed text-faint">
         ※ SilverSole
         銀足為消費級健康促進產品,非醫療器材,不提供診斷、治療或處方用途。跌倒風險推估技術上做得到;現階段以消費級電子產品上市,依法規不做醫療宣稱,之後評估取得醫材認證再開放。
       </p>
@@ -302,17 +262,17 @@ const scenes = [
   </section>
 
   <!-- ── CTA ──────────────────────────────────────────────── -->
-  <section>
-    <div class="mx-auto max-w-7xl px-6 py-16 text-center lg:px-10 lg:py-20">
-      <h2 class="text-3xl font-bold text-ink sm:text-4xl">
-        想把銀足帶進你的場域?
+  <section class="bg-night">
+    <div class="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
+      <h2 class="text-4xl leading-tight font-black text-paper lg:text-5xl">
+        合作與試用
       </h2>
-      <p class="mx-auto mt-4 max-w-xl text-muted">
-        機構試用、場域合作或技術交流,我們都很樂意聊。
+      <p class="mt-4 max-w-xl text-lg text-paper-muted">
+        機構試用、場域合作或技術交流,都可以寫信給我們。
       </p>
-      <div class="mt-8 flex flex-wrap justify-center gap-4">
+      <div class="mt-8 flex flex-wrap gap-4">
         <Button href="/contact">與我們聯絡</Button>
-        <Button href="/active-aging" variant="outline">看銀足樂齡</Button>
+        <Button href="/active-aging" variant="ghost-light">看樂伴</Button>
       </div>
     </div>
   </section>

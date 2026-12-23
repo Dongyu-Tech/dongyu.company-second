@@ -1,0 +1,63 @@
+---
+// 銀足鞋墊 3D 檢視。捲到附近才載入 three.js;載不動時就停在靜態圖
+interface Props {
+  class?: string;
+  eager?: boolean;
+  /** 首頁開場:鋪滿一屏(外層要有 data-stage) */
+  stage?: boolean;
+}
+const { class: className = "", eager = false, stage = false } = Astro.props;
+---
+
+<div
+  data-insole
+  data-model="/models/silversole-insole.glb"
+  class:list={[
+    "group/insole w-full overflow-hidden",
+    stage ? "absolute inset-0" : "relative",
+    className,
+  ]}
+>
+  <img
+    src="/products/silversole-3d-poster.webp"
+    alt="SilverSole 銀足鞋墊外觀示意:左右腳一雙,黑色布面、輪廓打光"
+    width="1122"
+    height="1122"
+    loading={eager ? "eager" : "lazy"}
+    fetchpriority={eager ? "high" : "auto"}
+    class:list={[
+      "object-contain group-data-[ready=true]/insole:invisible",
+      stage
+        ? // 位置和大小照 insoleViewer.ts 的首頁鏡頭換算,換成 3D 時才不會跳
+          "absolute top-[32%] left-1/2 aspect-square w-[min(45.5svh,109vw)] max-w-none -translate-x-1/2 -translate-y-1/2 sm:top-[57%] sm:left-[74.8%] sm:w-[47.8%] lg:left-[73%] lg:w-[min(41.9%,79svh)]"
+        : "absolute inset-0 h-full w-full",
+    ]}
+  />
+  <canvas
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 h-full w-full"></canvas>
+</div>
+
+<script>
+  function setupInsole() {
+    document
+      .querySelectorAll<HTMLElement>("[data-insole]:not([data-init])")
+      .forEach((el) => {
+        el.dataset.init = "true";
+        const io = new IntersectionObserver(
+          (entries) => {
+            if (!entries.some((e) => e.isIntersecting)) return;
+            io.disconnect();
+            import("../scripts/insoleViewer")
+              .then((m) => m.mountInsole(el))
+              .catch((err) =>
+                console.warn("3D 檢視載入失敗,改顯示靜態圖", err),
+              );
+          },
+          { rootMargin: "300px" },
+        );
+        io.observe(el);
+      });
+  }
+  document.addEventListener("astro:page-load", setupInsole);
+</script>

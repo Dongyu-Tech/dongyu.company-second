@@ -2,111 +2,131 @@
 import Layout from "../layouts/Layout.astro";
 import Button from "../components/Button.astro";
 
-// 銀足樂齡:寫給據點窗口、日照中心承辦看。事實來源:踩點臺灣/1_合作意向/拜訪包_2026-12/02_拜訪手冊.md、2_上課包/README.md
-// 紅線:健康促進,不寫治療／診斷／處方／療效;不寫已合作據點;不寫遊戲款數;這堂課不用鞋墊
+// 樂伴(2026-12-22 定名,原銀足樂齡):寫給據點窗口、日照中心承辦看。網址維持 /active-aging。
+// 事實來源:踩點臺灣/1_合作意向/拜訪包_2026-12/方案選擇單_2026-12-21、4_遊戲開發/樂伴_課堂動作規格_2026-12-22.md
+// 紅線:健康促進,不寫治療／診斷／處方／療效;不寫已合作據點;不寫遊戲款數;頁面不提鞋墊
 const steps = [
   {
-    img: "/active-aging/step-story.webp",
+    img: "/active-aging/scene-story.webp",
     t: "看一段小故事",
     d: "每到一站,先看介紹動畫,認識這裡的老街、景點和交通,再聊一題家鄉事。",
-    alt: "課堂畫面:介紹動畫用地圖說明從頂埔搭捷運三鶯線",
+    alt: "課程插圖:捷運三鶯線列車開過三峽的河谷",
   },
   {
-    img: "/active-aging/step-demo.webp",
+    img: "/active-aging/scene-demo.webp",
     t: "跟著示範做",
-    d: "畫面上的角色和指導員一起示範,長輩坐在椅子上跟著做。",
-    alt: "課堂畫面:角色舉手示範動作,請大家一起跟著做",
+    d: "畫面上的角色和帶課人員一起示範,長輩站著或坐著跟著做。",
+    alt: "課程插圖:角色粗哥在河岸舉起雙手做動作",
   },
   {
-    img: "/active-aging/step-play.webp",
-    t: "坐著一起玩",
-    d: "舉手、傾身就能玩這一站的小遊戲,全班一起,也可以分隊輪流。",
-    alt: "課堂畫面:捷運車廂裡的小遊戲",
+    img: "/active-aging/scene-play.webp",
+    t: "一起玩遊戲",
+    d: "對著平板鏡頭舉手,就能玩這一站的小遊戲。前排輪流上場,其他人一起做。",
+    alt: "課程插圖:角色粗哥在竹林步道旁舉手加油",
   },
   {
-    img: "/active-aging/step-stamp.webp",
+    img: "/active-aging/scene-stamp.webp",
     t: "過關蓋章",
     d: "完成一站蓋一個章,收集卡帶回家。不評分,開心動就好。",
-    alt: "課堂畫面:第 1 站三鶯線過關蓋章",
+    alt: "課程插圖:角色粗哥在勝興車站比讚",
   },
+];
+
+const places = [
+  { id: "taichung", name: "臺中車站" },
+  { id: "tainan", name: "臺南赤崁樓" },
+  { id: "kinmen", name: "金門莒光樓" },
+  { id: "miaoli", name: "苗栗龍騰斷橋" },
+  { id: "taitung", name: "臺東池上" },
+  { id: "hsinchu", name: "新竹東門城" },
+];
+
+const books = [
+  { id: "bousai", name: "有備無患", topic: "生活防災" },
+  { id: "home", name: "小心火燭", topic: "居家安全" },
+  { id: "traf", name: "停看聽", topic: "交通安全" },
+  { id: "scam", name: "騙不倒", topic: "防詐騙" },
+  { id: "tech", name: "手機一點通", topic: "手機使用" },
+  { id: "hyg", name: "乾乾淨淨", topic: "日常衛生" },
+  { id: "env", name: "地球管家", topic: "環境" },
+  { id: "earth", name: "看天說地", topic: "天氣與地理" },
+  { id: "nature", name: "身邊的好鄰居", topic: "大自然" },
+  { id: "farm", name: "古早味日子", topic: "農村與市場" },
+  { id: "fest", name: "節節高升", topic: "節慶" },
 ];
 
 const weBring = [
-  "樂齡運動指導員每場 3 位,其中一位在後排專門看安全",
+  "一位帶課人員,需要時可以加派",
   "平板與整套課程內容",
-  "每位長輩的貼紙收集卡、站點貼紙",
-  "簽到表與活動紀錄,課後交給據點",
+  "帶課檢核表與事故處理流程",
+  "活動紀錄,課後交給據點",
 ];
 
 const youPrepare = [
-  "上課的空間,和有椅背的椅子",
+  "可以活動的空間,和有椅背的椅子",
   "投影機或大螢幕",
-  "來上課的長輩,一班約 20 位,人數可以調整",
+  "來上課的長輩,一班 15 到 20 位",
+  "在場協助的志工或照服員:15 人以下 2 位,16 到 20 人 3 位",
 ];
 
 const safety = [
-  "全程坐著上;要站的動作,一律有椅背可以扶。",
+  "站著、坐著都能上,累了隨時可以坐下休息。",
   "長輩說不舒服就停,不勉強。",
   "開課前先跟據點確認 AED 位置,以及需要特別留意的長輩。",
-  "遊戲會用到平板鏡頭,畫面只在平板上處理,不上傳、不存檔;不想入鏡的長輩坐在鏡頭外,照常參加。",
+  "遊戲會用到平板鏡頭,畫面只在平板上處理,不上傳、不存檔;不想入鏡的長輩待在鏡頭外,照常參加。",
 ];
 
 const faqs = [
   {
-    q: "要穿鞋墊嗎?",
-    a: "這堂課不用鞋墊,長輩直接坐著上。",
-  },
-  {
     q: "一堂課多久?",
-    a: "一集 6 站,一堂約 80 分鐘,包含 15 分鐘中場休息。一個縣市有兩集,可以排成兩堂。",
+    a: "約 2 小時,包含中場休息。每堂上一個縣市的一集,再加一個生活加油站。",
   },
   {
     q: "可以選要去哪個縣市嗎?",
-    a: "可以。全台各縣市都有課程內容,從基隆到金門、馬祖,據點自己挑。",
+    a: "可以。目前有 20 個縣市主題,從基隆到金門、馬祖,據點自己挑。",
+  },
+  {
+    q: "可以由我們的志工自己帶嗎?",
+    a: "可以。課程照順序在平板上播,志工跟著畫面帶。還不熟的話,我們先帶一堂、陪志工帶一堂,另外有 2 小時的安全訓練。",
   },
   {
     q: "費用怎麼算?",
-    a: "依場次和人數報價,歡迎來信或來電詢問。",
+    a: "依堂數計價,可以買 1 堂、4 堂或 8 堂,半年內有效;集章卡與貼紙另計。由據點自己帶或由我們帶,價格不同,歡迎來信詢問。",
   },
 ];
 ---
 
 <Layout
-  title="銀足樂齡"
-  description="銀足樂齡 SilverSole Active Aging — 給長輩坐著上的運動課。跟著「踩點臺灣」走一趟臺灣各地的老街與景點,樂齡運動指導員到社區據點、日照中心帶課。"
+  title="樂伴"
+  description="樂伴 — 給社區據點與日照中心的長輩互動課。聽臺灣各地的故事、跟著動一動、學一件生活小事,一堂約 2 小時。"
 >
   <!-- ── Hero ─────────────────────────────────────────────── -->
-  <section class="border-b border-line">
+  <section>
     <div class="mx-auto max-w-7xl px-6 py-14 lg:px-10 lg:py-20">
-      <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        <div class="reveal">
-          <p
-            class="font-display text-sm font-semibold tracking-[0.2em] text-orbit uppercase"
-          >
-            SilverSole Active Aging
-          </p>
+      <div class="grid items-center gap-12 min-[720px]:grid-cols-2 lg:gap-16">
+        <div>
           <h1
-            class="mt-4 text-4xl leading-tight font-bold text-ink sm:text-5xl"
+            class="mt-4 text-5xl leading-[1.1] font-black text-ink lg:text-7xl"
           >
-            銀足樂齡
+            樂伴
           </h1>
           <p class="mt-3 text-xl font-medium text-orbit">
-            把一趟臺灣小旅行,帶進你的據點。
+            給社區據點的長輩互動課
           </p>
           <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            銀足樂齡是給長輩坐著上的運動課。用平板接投影,跟著「踩點臺灣」走一趟臺灣各地的老街與景點:每到一站先看一段小故事,再跟著畫面做動作、玩小遊戲。樂齡運動指導員到據點帶課。
+            平板接上投影就能開課。長輩聽臺灣各地的故事,跟著畫面動一動、玩小遊戲,再學一件生活上用得到的事。可以由據點的志工帶,也可以由我們派人帶。
           </p>
           <div class="mt-8 flex flex-wrap gap-4">
             <Button href="/contact">請我們到據點介紹</Button>
             <Button href="#flow" variant="outline">看一堂課怎麼上</Button>
           </div>
         </div>
-        <div class="reveal">
+        <div>
           <img
-            src="/active-aging/opening.webp"
-            alt="課堂開場畫面:角色粗哥在廟口跟大家打招呼"
-            width="1200"
-            height="675"
+            src="/active-aging/scene-opening.webp"
+            alt="課程插圖:角色粗哥在龍山寺前比讚"
+            width="1376"
+            height="768"
             fetchpriority="high"
             class="w-full rounded-2xl border border-line shadow-sm"
           />
@@ -116,30 +136,26 @@ const faqs = [
   </section>
 
   <!-- ── 一堂課怎麼上 ─────────────────────────────────────── -->
-  <section id="flow" class="scroll-mt-20 border-b border-line">
+  <section id="flow" class="scroll-mt-20">
     <div class="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
-      <div class="reveal mb-12 max-w-2xl">
-        <p
-          class="font-display text-sm font-semibold tracking-[0.2em] text-orbit uppercase"
-        >
-          How a class works
-        </p>
-        <h2 class="mt-3 text-3xl font-bold text-ink sm:text-4xl">
+      <div class="mb-12 max-w-2xl">
+        <h2 class="mt-3 text-4xl leading-tight font-black text-ink lg:text-5xl">
           一堂課怎麼上
         </h2>
         <p class="mt-4 leading-relaxed text-muted">
-          一集 6 站,一堂約 80 分鐘,中間休息 15 分鐘。每一站都照這四步走:
+          一堂約 2 小時,中間有休息。先走一個縣市的 6
+          站,再上一個生活加油站。每一站都有四步:
         </p>
       </div>
-      <ol data-stagger class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {
           steps.map((s, i) => (
-            <li class="reveal">
+            <li>
               <img
                 src={s.img}
                 alt={s.alt}
-                width="1200"
-                height="675"
+                width="960"
+                height="540"
                 loading="lazy"
                 class="w-full rounded-xl border border-line"
               />
@@ -147,32 +163,32 @@ const faqs = [
                 {String(i + 1).padStart(2, "0")}
               </p>
               <h3 class="mt-1 text-lg font-bold text-ink">{s.t}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-muted">{s.d}</p>
+              <p class="mt-2 text-base leading-relaxed text-muted">{s.d}</p>
             </li>
           ))
         }
       </ol>
-      <p class="reveal mt-6 text-xs text-faint">畫面為課程實際畫面截圖。</p>
+      <p class="mt-6 text-xs text-faint">圖為課程裡的插圖。</p>
     </div>
   </section>
 
   <!-- ── 我們帶什麼、據點準備什麼 ─────────────────────────── -->
-  <section class="border-b border-line bg-soft">
+  <section class="bg-soft">
     <div class="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
-      <h2 class="reveal text-3xl font-bold text-ink sm:text-4xl">
-        據點只要準備場地和長輩
+      <h2 class="text-4xl leading-tight font-black text-ink lg:text-5xl">
+        我們派人帶課時
       </h2>
-      <div data-stagger class="mt-10 grid gap-5 md:grid-cols-2">
+      <div class="mt-10 grid gap-5 md:grid-cols-2">
         {
           [
             { t: "我們帶過去", items: weBring },
             { t: "據點準備", items: youPrepare },
           ].map((c) => (
-            <div class="reveal rounded-2xl border border-line bg-card p-6 shadow-sm lg:p-8">
+            <div class="border-t border-ink/30 pt-5">
               <h3 class="font-bold text-ink">{c.t}</h3>
               <ul class="mt-4 space-y-3">
                 {c.items.map((t) => (
-                  <li class="flex gap-3 text-sm leading-relaxed text-muted">
+                  <li class="flex gap-3 text-base leading-relaxed text-muted">
                     <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-orbit" />
                     {t}
                   </li>
@@ -186,43 +202,88 @@ const faqs = [
   </section>
 
   <!-- ── 縣市 ─────────────────────────────────────────────── -->
-  <section class="border-b border-line">
+  <section>
     <div class="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
-      <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        <div class="reveal">
-          <h2 class="text-3xl font-bold text-ink sm:text-4xl">
+      <div class="grid items-center gap-12 min-[720px]:grid-cols-2 lg:gap-16">
+        <div>
+          <h2 class="text-4xl leading-tight font-black text-ink lg:text-5xl">
             想去哪裡,據點自己挑
           </h2>
           <p class="mt-5 leading-relaxed text-muted">
-            全台各縣市都有課程內容,從基隆到金門、馬祖。一個縣市兩集,可以排成兩堂;長輩可以去自己的家鄉,也可以去沒去過的地方。
+            「臺灣走透透」目前有 20
+            個縣市,從基隆到金門、馬祖。一個縣市兩集,可以排成兩堂;長輩可以去自己的家鄉,也可以去沒去過的地方。
           </p>
         </div>
-        <img
-          src="/active-aging/counties.webp"
-          alt="課堂畫面:選擇今天要帶的縣市,臺灣地圖上標出各縣市"
-          width="1200"
-          height="675"
-          loading="lazy"
-          class="reveal w-full rounded-2xl border border-line shadow-sm"
-        />
+        <ul class="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4">
+          {
+            places.map((p) => (
+              <li>
+                <img
+                  src={`/active-aging/county-${p.id}.webp`}
+                  alt={`課程插圖:${p.name}`}
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                  class="aspect-[4/3] w-full rounded-xl object-cover"
+                />
+                <p class="mt-2 text-sm text-muted">{p.name}</p>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </div>
   </section>
 
+  <!-- ── 生活加油站 ───────────────────────────────────────── -->
+  <section class="bg-soft">
+    <div class="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
+      <h2 class="text-4xl leading-tight font-black text-ink lg:text-5xl">
+        生活加油站
+      </h2>
+      <p class="mt-5 max-w-2xl leading-relaxed text-muted">
+        每堂課可以加一個生活單元,例如地震時怎麼做、接到詐騙電話怎麼辦。目前有 11
+        個主題:
+      </p>
+      <ul
+        class="mt-10 grid grid-cols-3 gap-x-3 gap-y-6 sm:grid-cols-4 lg:grid-cols-6 lg:gap-x-5"
+      >
+        {
+          books.map((b) => (
+            <li>
+              <img
+                src={`/active-aging/book-${b.id}.webp`}
+                alt={`《${b.name}》封面插圖`}
+                width="420"
+                height="560"
+                loading="lazy"
+                class="aspect-[3/4] w-full rounded-xl object-cover"
+              />
+              <p class="mt-3 font-bold text-ink">{b.name}</p>
+              <p class="mt-0.5 text-sm text-muted">{b.topic}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
   <!-- ── 安全與隱私 ───────────────────────────────────────── -->
-  <section class="border-b border-line">
+  <section>
     <div class="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
       <div class="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-        <div class="reveal">
-          <h2 class="text-3xl font-bold text-ink sm:text-4xl">安全與隱私</h2>
+        <div>
+          <h2 class="text-4xl leading-tight font-black text-ink lg:text-5xl">
+            安全與隱私
+          </h2>
           <p class="mt-4 leading-relaxed text-muted">
             這是健康促進的活動課,讓長輩動一動、聊一聊。
           </p>
         </div>
-        <ul data-stagger class="space-y-4">
+        <ul class="space-y-4">
           {
             safety.map((t) => (
-              <li class="reveal flex gap-3 leading-relaxed text-muted">
+              <li class="flex gap-3 leading-relaxed text-muted">
                 <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-orbit" />
                 {t}
               </li>
@@ -230,32 +291,32 @@ const faqs = [
           }
         </ul>
       </div>
-      <p class="reveal mt-10 text-xs leading-relaxed text-faint">
+      <p class="mt-10 text-xs leading-relaxed text-faint">
         ※ 本服務屬健康促進與運動指導,不提供醫療、診斷或治療服務。
       </p>
     </div>
   </section>
 
   <!-- ── 成果 ─────────────────────────────────────────────── -->
-  <section class="border-b border-line">
+  <section>
     <div class="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
-      <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div class="grid items-center gap-12 min-[720px]:grid-cols-2 lg:gap-16">
         <img
           src="/news/hsh-gold-award.webp"
-          alt="洄瀾樂齡團隊於 2026 HSH 創新創業戰鬥營頒獎台上,手持花蓮縣政府金獎 15 萬元大支票"
+          alt=" 2026 HSH 創新創業戰鬥營頒獎台上,手持花蓮縣政府金獎 15 萬元大支票"
           width="1080"
           height="714"
           loading="lazy"
-          class="reveal w-full rounded-2xl border border-line shadow-sm"
+          class="w-full rounded-2xl border border-line shadow-sm"
         />
-        <div class="reveal">
+        <div>
           <p class="text-sm font-semibold text-orbit">
             2026 HSH 創新創業戰鬥營
           </p>
           <h2 class="mt-2 text-3xl font-bold text-ink">金獎與 MVP 團隊獎</h2>
           <p class="mt-5 leading-relaxed text-muted">
-            銀足樂齡的前身「洄瀾樂齡」,在花蓮縣政府主辦的 2026 HSH
-            創新創業戰鬥營拿下金獎與 MVP 團隊獎。
+            花蓮縣政府主辦,46 小時實戰後以 Demo Pitch 決賽,獲得金獎與 MVP
+            團隊獎。
           </p>
           <a
             href="/news/2026-hsh-80w"
@@ -269,13 +330,15 @@ const faqs = [
   </section>
 
   <!-- ── 常見問題 ─────────────────────────────────────────── -->
-  <section class="border-b border-line">
+  <section>
     <div class="mx-auto max-w-3xl px-6 py-16 lg:py-24">
-      <h2 class="reveal text-3xl font-bold text-ink sm:text-4xl">常見問題</h2>
+      <h2 class="text-4xl leading-tight font-black text-ink lg:text-5xl">
+        常見問題
+      </h2>
       <dl class="mt-10 divide-y divide-line">
         {
           faqs.map((f) => (
-            <div class="reveal py-5">
+            <div class="py-5">
               <dt class="font-bold text-ink">{f.q}</dt>
               <dd class="mt-2 leading-relaxed text-muted">{f.a}</dd>
             </div>
@@ -286,15 +349,17 @@ const faqs = [
   </section>
 
   <!-- ── CTA ──────────────────────────────────────────────── -->
-  <section>
-    <div class="mx-auto max-w-7xl px-6 py-16 text-center lg:px-10 lg:py-20">
-      <h2 class="text-3xl font-bold text-ink sm:text-4xl">你的據點也想開課?</h2>
-      <p class="mx-auto mt-4 max-w-xl text-muted">
+  <section class="bg-night">
+    <div class="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
+      <h2 class="text-4xl leading-tight font-black text-paper lg:text-5xl">
+        你的據點也想開課?
+      </h2>
+      <p class="mt-4 max-w-xl text-lg text-paper-muted">
         社區關懷據點、日照中心或關心長輩健康的單位,歡迎跟我們聯絡。我們可以帶平板過去,現場示範一站給你看。
       </p>
-      <div class="mt-8 flex flex-wrap justify-center gap-4">
+      <div class="mt-8 flex flex-wrap gap-4">
         <Button href="/contact">與我們聯絡</Button>
-        <Button href="/products/silversole" variant="outline"
+        <Button href="/products/silversole" variant="ghost-light"
           >認識 SilverSole 銀足</Button
         >
       </div>

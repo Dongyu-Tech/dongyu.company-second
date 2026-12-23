@@ -31,7 +31,8 @@ const fullTitle =
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <meta name="theme-color" content="#07090c" />
     <meta name="generator" content={Astro.generator} />
 
     <title>{fullTitle}</title>
@@ -46,7 +47,10 @@ const fullTitle =
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:site_name" content="動域科技 Dongyu Tech" />
     <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
-    <meta property="og:image" content={new URL("/og-image.png", Astro.site)} />
+    <meta
+      property="og:image"
+      content={new URL("/og-image.png?v=4", Astro.site)}
+    />
     <meta name="twitter:card" content="summary_large_image" />
 
     <!-- 公司結構化資料 -->
@@ -77,40 +81,5 @@ const fullTitle =
       <slot />
     </main>
     <Footer />
-
-    <!-- 捲動進場:元素進入視窗時加 .is-visible -->
-    <script>
-      function setupReveal() {
-        const els = document.querySelectorAll<HTMLElement>(
-          ".reveal:not(.is-visible)",
-        );
-        // 群組交錯:為 [data-stagger] 的子元素加遞增延遲
-        document
-          .querySelectorAll<HTMLElement>("[data-stagger]")
-          .forEach((group) => {
-            Array.from(group.children).forEach((child, i) => {
-              (child as HTMLElement).style.transitionDelay = `${i * 90}ms`;
-            });
-          });
-        if (!("IntersectionObserver" in window)) {
-          els.forEach((el) => el.classList.add("is-visible"));
-          return;
-        }
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((en) => {
-              if (en.isIntersecting) {
-                en.target.classList.add("is-visible");
-                io.unobserve(en.target);
-              }
-            });
-          },
-          { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
-        );
-        els.forEach((el) => io.observe(el));
-      }
-      // 首次載入 + 每次 View Transition 導航後都重新掛載
-      document.addEventListener("astro:page-load", setupReveal);
-    </script>
   </body>
 </html>
